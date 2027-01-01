@@ -12,16 +12,15 @@ def prompt_claude(chat_history: list[dict], last_tool:list) -> dict:
     load_dotenv()
     anthropic_api_key = os.getenv("ANTHROPIC_API_KEY")
 
-    claude = instructor.from_anthropic(anthropic.Anthropic(api_key=anthropic_api_key))
+    claude = instructor.from_anthropic(anthropic.Anthropic(api_key=anthropic_api_key), mode=instructor.Mode.ANTHROPIC_REASONING_TOOLS)
 
-    MODEL = "claude-sonnet-4-5"
+    MODEL = "claude-sonnet-5-6"
 
     response = claude.messages.create(
         model=MODEL,
         max_tokens=8096,
         messages=chat_history,
         tools=tools,
-        tool_choice={"type": "any"},
         response_model=ToolCallResultSchema
     )
 

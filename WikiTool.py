@@ -14,7 +14,7 @@ def wikipedia_tool(topic: str) -> dict:
     load_dotenv()
     anthropic_api_key = os.getenv("ANTHROPIC_API_KEY")
 
-    claude = instructor.from_anthropic(anthropic.Anthropic(api_key=anthropic_api_key))
+    claude = instructor.from_anthropic(anthropic.Anthropic(api_key=anthropic_api_key), mode=instructor.Mode.ANTHROPIC_REASONING_TOOLS)
 
     prompt = f"""
     You are a helpful assistant that excels at taking JSON objects and doing research on the contents within the object.
@@ -27,7 +27,7 @@ def wikipedia_tool(topic: str) -> dict:
     Within this research I also want to to take a central figure associated with the research topic and find their birthplace.
     """
 
-    MODEL = "claude-sonnet-4-5"
+    MODEL = "claude-sonnet-5-6"
 
     response = claude.messages.create(
         model=MODEL,

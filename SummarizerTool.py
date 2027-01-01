@@ -10,9 +10,9 @@ def summarize_tool_calls(tool_calls: list[dict]) -> str:
     load_dotenv()
     anthropic_api_key = os.getenv("ANTHROPIC_API_KEY")
 
-    claude = instructor.from_anthropic(anthropic.Anthropic(api_key=anthropic_api_key))
+    claude = instructor.from_anthropic(anthropic.Anthropic(api_key=anthropic_api_key), mode=instructor.Mode.ANTHROPIC_REASONING_TOOLS)
 
-    MODEL="claude-sonnet-4-5"
+    MODEL="claude-sonnet-5-6"
 
     prompt = f"""
     You are a helpful assistant that excels at summarizing information.
